@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oneself — Product Vision</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --color-text-primary: #1a1a18;
+      --color-text-secondary: #4a4a46;
+      --color-text-tertiary: #8a8a84;
+      --color-border: rgba(26, 26, 24, 0.12);
+      --color-bg: #faf9f7;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-text-primary: #f0ede8;
+        --color-text-secondary: #a8a49e;
+        --color-text-tertiary: #6a6660;
+        --color-border: rgba(240, 237, 232, 0.1);
+        --color-bg: #111110;
+      }
+    }
+
+    html {
+      background: var(--color-bg);
+    }
+
+    body {
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+      font-family: 'EB Garamond', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 5rem 2.5rem 7rem;
+      opacity: 0;
+      animation: fadein 0.9s ease forwards;
+      animation-delay: 0.1s;
+    }
+
+    @keyframes fadein {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .wordmark {
+      font-family: 'DM Mono', monospace;
+      font-weight: 300;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-text-tertiary);
+      margin-bottom: 4rem;
+    }
+
+    .lede {
+      font-size: 27px;
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--color-text-primary);
+      margin-bottom: 3.25rem;
+      max-width: 560px;
+    }
+
+    .lede em {
+      font-style: italic;
+      color: var(--color-text-secondary);
+    }
+
+    .rule {
+      border: none;
+      border-top: 0.5px solid var(--color-border);
+      margin: 2.75rem 0;
+    }
+
+    .body {
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--color-text-secondary);
+      margin-bottom: 1.5rem;
+      max-width: 580px;
+    }
+
+    .body strong {
+      font-weight: 500;
+      color: var(--color-text-primary);
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-weight: 300;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-text-tertiary);
+      margin-bottom: 1.5rem;
+      margin-top: 2.75rem;
+    }
+
+    .category-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 0.5px solid var(--color-border);
+      margin-bottom: 2.75rem;
+    }
+
+    .category-cell {
+      padding: 1rem 1rem 1rem 0;
+      border-bottom: 0.5px solid var(--color-border);
+      border-right: 0.5px solid var(--color-border);
+    }
+
+    .category-cell:nth-child(3n) {
+      border-right: none;
+    }
+
+    .cat-name {
+      font-family: 'DM Mono', monospace;
+      font-weight: 400;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-text-primary);
+      margin-bottom: 5px;
+    }
+
+    .cat-detail {
+      font-size: 13px;
+      color: var(--color-text-tertiary);
+      line-height: 1.55;
+    }
+
+    .principle-list {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 1.5rem;
+    }
+
+    .principle-list li {
+      display: flex;
+      gap: 1.75rem;
+      padding: 0.9rem 0;
+      border-bottom: 0.5px solid var(--color-border);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--color-text-secondary);
+      align-items: baseline;
+    }
+
+    .principle-list li:first-child {
+      border-top: 0.5px solid var(--color-border);
+    }
+
+    .principle-key {
+      font-family: 'DM Mono', monospace;
+      font-weight: 300;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-text-tertiary);
+      min-width: 110px;
+      padding-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .closing {
+      font-size: 17px;
+      font-style: italic;
+      color: var(--color-text-secondary);
+      line-height: 1.8;
+      max-width: 520px;
+      margin-top: 2.75rem;
+    }
+
+    .tagline-block {
+      margin-top: 4rem;
+      padding-top: 2.75rem;
+      border-top: 0.5px solid var(--color-border);
+    }
+
+    .tagline {
+      font-size: 21px;
+      font-weight: 400;
+      color: var(--color-text-primary);
+      line-height: 1.5;
+      margin-bottom: 0.6rem;
+    }
+
+    .tagline-sub {
+      font-family: 'DM Mono', monospace;
+      font-weight: 300;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-text-tertiary);
+    }
+
+    @media (max-width: 480px) {
+      .page {
+        padding: 3rem 1.5rem 5rem;
+      }
+      .lede {
+        font-size: 22px;
+      }
+      .category-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .category-cell:nth-child(3n) {
+        border-right: 0.5px solid var(--color-border);
+      }
+      .category-cell:nth-child(2n) {
+        border-right: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <div class="wordmark">Oneself &nbsp;&mdash;&nbsp; Product vision &nbsp;&mdash;&nbsp; 2026</div>
+
+    <div class="lede">
+      Every AI you use works for someone else.<br>
+      <em>Oneself is the first one that works only for you.</em>
+    </div>
+
+    <hr class="rule">
+
+    <p class="body">
+      The most important decisions of your life -- medical, legal, financial, personal -- require you to think clearly about information you can barely say out loud. You don't think clearly about it because there is nowhere safe to bring it. Every tool you might use belongs to a company that owns what you share.
+    </p>
+
+    <p class="body">
+      Oneself changes the structure. <strong>Your documents never leave your device.</strong> A local agent gathers, reads, and understands your files -- taxes, medical records, legal contracts, journals, estate plans -- and builds a private knowledge layer on your machine. When you need to reason through something hard, it sends only anonymized context to a frontier AI. You get the full intelligence. Nothing identifying ever transmits.
+    </p>
+
+    <hr class="rule">
+
+    <div class="section-label">What it holds</div>
+
+    <div class="category-row">
+      <div class="category-cell">
+        <div class="cat-name">Financial</div>
+        <div class="cat-detail">Taxes, investments, mortgage, debt, net worth</div>
+      </div>
+      <div class="category-cell">
+        <div class="cat-name">Medical</div>
+        <div class="cat-detail">Records, diagnoses, medications, family history</div>
+      </div>
+      <div class="category-cell">
+        <div class="cat-name">Legal</div>
+        <div class="cat-detail">Contracts, wills, trusts, disputes, entities</div>
+      </div>
+      <div class="category-cell">
+        <div class="cat-name">Personal</div>
+        <div class="cat-detail">Journals, therapy notes, letters, reflections</div>
+      </div>
+      <div class="category-cell">
+        <div class="cat-name">Estate</div>
+        <div class="cat-detail">End of life planning, beneficiaries, legacy</div>
+      </div>
+      <div class="category-cell">
+        <div class="cat-name">Identity</div>
+        <div class="cat-detail">Passports, credentials, vital records</div>
+      </div>
+    </div>
+
+    <div class="section-label">How it works</div>
+
+    <ul class="principle-list">
+      <li>
+        <span class="principle-key">Local agent</span>
+        A sandboxed desktop app reads your documents on-device. Nothing syncs without your instruction.
+      </li>
+      <li>
+        <span class="principle-key">PII scrubbing</span>
+        Before any API call, a category-aware layer strips all identifying information. Names, SSNs, account numbers, diagnoses -- none of it transmits.
+      </li>
+      <li>
+        <span class="principle-key">Frontier reasoning</span>
+        Anonymized context goes to a frontier model for analysis, scenario modeling, and plain-language explanation. Full intelligence, zero exposure.
+      </li>
+      <li>
+        <span class="principle-key">Cross-domain</span>
+        The real power: your medical history connected to your insurance, your financial picture alongside your estate plan. Life doesn't silo itself. Neither does Oneself.
+      </li>
+      <li>
+        <span class="principle-key">Handoff layer</span>
+        When you need your CPA, doctor, or attorney involved, one-click exports give them exactly what they need. Nothing extra leaves.
+      </li>
+    </ul>
+
+    <hr class="rule">
+
+    <div class="section-label">Design principles</div>
+
+    <ul class="principle-list">
+      <li><span class="principle-key">Sovereign</span>Data ownership is not a setting. It is the architecture.</li>
+      <li><span class="principle-key">Whole life</span>The value is in connecting domains, not siloing them.</li>
+      <li><span class="principle-key">Advisor</span>It reasons with you. It does not merely store for you.</li>
+      <li><span class="principle-key">Calm</span>Hard documents deserve a quiet interface. Not a dashboard.</li>
+      <li><span class="principle-key">Transparent</span>Every outbound call is visible, labeled, confirmable.</li>
+    </ul>
+
+    <p class="closing">
+      The category doesn't exist yet. Password managers store but don't think. SaaS tools think but don't protect. Local models protect but can't reason at the level your life deserves. Oneself is the first product built at the intersection of all three.
+    </p>
+
+    <div class="tagline-block">
+      <div class="tagline">Know yourself. Keep yourself.</div>
+      <div class="tagline-sub">oneself.app &nbsp;&mdash;&nbsp; private by architecture</div>
+    </div>
+
+  </div>
+</body>
+</html>

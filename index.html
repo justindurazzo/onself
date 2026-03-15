@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oneself — Private by Architecture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --text-primary: #1a1a18;
+      --text-secondary: #4a4a46;
+      --text-tertiary: #8a8a84;
+      --border: rgba(26, 26, 24, 0.12);
+      --bg: #faf9f7;
+      --bg-alt: #f3f1ee;
+      --orange: #C94A0A;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --text-primary: #f0ede8;
+        --text-secondary: #a8a49e;
+        --text-tertiary: #5a5650;
+        --border: rgba(240, 237, 232, 0.1);
+        --bg: #111110;
+        --bg-alt: #161614;
+        --orange: #D85A1A;
+      }
+    }
+
+    .o {
+      color: var(--orange);
+      font-style: normal;
+    }
+
+    html {
+      scroll-snap-type: y mandatory;
+      overflow-y: scroll;
+      height: 100%;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: 'EB Garamond', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      height: 100%;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.75rem 2.5rem;
+      mix-blend-mode: normal;
+    }
+
+    .nav-wordmark {
+      font-family: 'DM Mono', monospace;
+      font-weight: 300;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-weight: 300;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* PANELS */
+    .panel {
+      scroll-snap-align: start;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7rem 2.5rem 5rem;
+      position: relative;
+    }
+
+    .panel:nth-child(even) {
+      background: var(--bg-alt);
+    }
+
+    .panel-inner {
+      max-width: 680px;
+      width: 100%;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .panel-inner.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* PANEL 1 — HERO */
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-weight: 300;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-headline {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      max-width: 600px;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--text-secondary);
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      line-height: 1.75;
+      color: var(--text-secondary);
+      max-width: 480px;
+      margin-bottom: 3.5rem;
+    }
+
+    .scroll-hint {
+      font-family: 'DM Mono', monospace;
+      font-weight: 300;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .scroll-hint::before {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 32px;
+      background: var(--border);
+      animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* PANEL 2 — PROBLEM */
+    .mono-label {
+      font-family: 'DM Mono', monospace;
+      font-weight: 300;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 2rem;
+    }
+
+    .panel-headline {
+      font-size: clamp(22px, 3.5vw, 30px);
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--text-primary);
+      margin-bottom: 2rem;
+      max-width: 560px;
+    }
+
+    .panel-body {
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin-bottom: 1.25rem;
+    }
+
+    .panel-body strong {
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .rule {
+      border: none;
+      border-top: 0.5px solid var(--border);
+      margin: 2.5rem 0;
+    }
+
+    /* PANEL 3 — CATEGORIES */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 0.5px solid var(--border);
+      margin-top: 1.5rem;
+    }
+
+    .cat-cell {
+      padding: 1.25rem 1rem 1.25rem 0;
+      border-bottom: 0.5px solid var(--border);
+      border-right: 0.5px solid var(--border);
+    }
+
+    .cat-cell:nth-child(3n) { border-right: none; }
+
+    .cat-name {
+      font-family: 'DM Mono', monospace;
+      font-weight: 400;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .cat-detail {
+      font-size: 13px;
+      color: var(--text-tertiary);
+      line-height: 1.6;
+    }
+
+    /* PANEL 4 — HOW IT WORKS */
+    .steps {
+      list-style: none;
+      margin-top: 1.5rem;
+    }
+
+    .step {
+      display: flex;
+      gap: 2rem;
+      padding: 1rem 0;
+      border-bottom: 0.5px solid var(--border);
+      align-items: baseline;
+    }
+
+    .step:first-child {
+      border-top: 0.5px solid var(--border);
+    }
+
+    .step-key {
+      font-family: 'DM Mono', monospace;
+      font-weight: 300;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      min-width: 110px;
+      flex-shrink: 0;
+      padding-top: 3px;
+    }
+
+    .step-text {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    /* PANEL 5 — PRIVACY */
+    .privacy-rows {
+      margin-top: 1.5rem;
+    }
+
+    .privacy-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 0;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .privacy-row:first-child {
+      border-top: 0.5px solid var(--border);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-local { background: #1D9E75; }
+    .dot-scrubbed { background: #BA7517; }
+    .dot-never { background: #E24B4A; }
+
+    .privacy-desc {
+      font-size: 15px;
+      color: var(--text-secondary);
+      flex: 1;
+      line-height: 1.5;
+    }
+
+    .privacy-status {
+      font-family: 'DM Mono', monospace;
+      font-weight: 300;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      text-align: right;
+      min-width: 130px;
+    }
+
+    /* PANEL 6 — PRINCIPLES */
+    .principles {
+      list-style: none;
+      margin-top: 1.5rem;
+    }
+
+    .principle {
+      display: flex;
+      gap: 2rem;
+      padding: 1rem 0;
+      border-bottom: 0.5px solid var(--border);
+      align-items: baseline;
+    }
+
+    .principle:first-child {
+      border-top: 0.5px solid var(--border);
+    }
+
+    .principle-key {
+      font-family: 'DM Mono', monospace;
+      font-weight: 300;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      min-width: 110px;
+      flex-shrink: 0;
+      padding-top: 3px;
+    }
+
+    .principle-text {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    /* PANEL 7 — CLOSING */
+    .closing-quote {
+      font-size: clamp(20px, 3vw, 26px);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin-bottom: 3rem;
+    }
+
+    /* PANEL 8 — CTA */
+    .cta-tagline {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .cta-sub {
+      font-family: 'DM Mono', monospace;
+      font-weight: 300;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 3.5rem;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .cta-btn {
+      font-family: 'DM Mono', monospace;
+      font-weight: 300;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.85rem 1.75rem;
+      border: 0.5px solid var(--border);
+      color: var(--text-secondary);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-block;
+    }
+
+    .cta-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--text-primary);
+    }
+
+    .cta-btn.primary {
+      background: var(--text-primary);
+      color: var(--bg);
+      border-color: var(--text-primary);
+    }
+
+    .cta-btn.primary:hover {
+      opacity: 0.85;
+    }
+
+    .cta-note {
+      margin-top: 2.5rem;
+      font-size: 14px;
+      font-style: italic;
+      color: var(--text-tertiary);
+      line-height: 1.6;
+      max-width: 420px;
+    }
+
+    /* FOOTER */
+    footer {
+      scroll-snap-align: start;
+      padding: 2.5rem;
+      border-top: 0.5px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-word {
+      font-family: 'DM Mono', monospace;
+      font-weight: 300;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+
+    @media (max-width: 580px) {
+      nav { padding: 1.5rem; }
+      .panel { padding: 6rem 1.5rem 4rem; }
+      .category-grid { grid-template-columns: repeat(2, 1fr); }
+      .cat-cell:nth-child(3n) { border-right: 0.5px solid var(--border); }
+      .cat-cell:nth-child(2n) { border-right: none; }
+      .privacy-status { display: none; }
+      .cta-row { flex-direction: column; }
+      .cta-btn { text-align: center; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-wordmark">Oneself</a>
+    <ul class="nav-links">
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#privacy">Privacy</a></li>
+      <li><a href="#cta">Get early access</a></li>
+    </ul>
+  </nav>
+
+  <!-- PANEL 1 — HERO -->
+  <section class="panel" id="hero">
+    <div class="panel-inner">
+      <div class="hero-eyebrow">Private by architecture</div>
+      <h1 class="hero-headline">
+        Every AI you use<br>works for someone else.<br>
+        <em><span class="o">Oneself</span> works only for you.</em>
+      </h1>
+      <p class="hero-sub">
+        A <span class="o">sovereign advisor</span> that knows your whole life -- financial, medical, legal, personal -- and is constitutionally incapable of sharing it with anyone else.
+      </p>
+      <div class="scroll-hint">Scroll</div>
+    </div>
+  </section>
+
+  <!-- PANEL 2 — PROBLEM -->
+  <section class="panel">
+    <div class="panel-inner">
+      <div class="mono-label">The problem</div>
+      <h2 class="panel-headline">
+        The most important decisions of your life require information you can <span class="o">barely say out loud.</span>
+      </h2>
+      <p class="panel-body">
+        Medical diagnoses. Estate plans. Therapy notes. Tax exposure. The documents that shape your life are the ones you have <span class="o">nowhere safe to bring.</span> Every tool you might use belongs to a company that owns what you share.
+      </p>
+      <p class="panel-body">
+        Oneself changes the structure. <strong>Your documents <span class="o">never leave your device.</span></strong> A local agent gathers, reads, and understands your files, builds a private knowledge layer on your machine, and sends only anonymized context when frontier reasoning is needed. You get the full intelligence. <span class="o">Nothing identifying ever transmits.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- PANEL 3 — CATEGORIES -->
+  <section class="panel">
+    <div class="panel-inner">
+      <div class="mono-label">What it holds</div>
+      <h2 class="panel-headline">Your <span class="o">whole life,</span> not just one part of it.</h2>
+      <p class="panel-body">Most tools silo your life into categories. <span class="o">Oneself connects them</span> -- because the hardest decisions rarely live in just one domain.</p>
+      <div class="category-grid">
+        <div class="cat-cell">
+          <div class="cat-name">Financial</div>
+          <div class="cat-detail">Taxes, investments, mortgage, debt, net worth</div>
+        </div>
+        <div class="cat-cell">
+          <div class="cat-name">Medical</div>
+          <div class="cat-detail">Records, diagnoses, medications, family history</div>
+        </div>
+        <div class="cat-cell">
+          <div class="cat-name">Legal</div>
+          <div class="cat-detail">Contracts, wills, trusts, disputes, entities</div>
+        </div>
+        <div class="cat-cell">
+          <div class="cat-name">Personal</div>
+          <div class="cat-detail">Journals, therapy notes, letters, reflections</div>
+        </div>
+        <div class="cat-cell">
+          <div class="cat-name">Estate</div>
+          <div class="cat-detail">End of life planning, beneficiaries, legacy</div>
+        </div>
+        <div class="cat-cell">
+          <div class="cat-name">Identity</div>
+          <div class="cat-detail">Passports, credentials, vital records</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 4 — HOW IT WORKS -->
+  <section class="panel" id="how">
+    <div class="panel-inner">
+      <div class="mono-label">How it works</div>
+      <h2 class="panel-headline">Five layers. One guarantee: <span class="o">nothing leaves</span> without your knowing.</h2>
+      <ul class="steps">
+        <li class="step">
+          <span class="step-key">Local agent</span>
+          <span class="step-text">A sandboxed desktop app reads your documents <span class="o">on-device.</span> Nothing syncs without your explicit instruction.</span>
+        </li>
+        <li class="step">
+          <span class="step-key">PII scrubbing</span>
+          <span class="step-text">Before any API call, a category-aware layer <span class="o">strips all identifying information.</span> Names, SSNs, account numbers, diagnoses -- none of it transmits.</span>
+        </li>
+        <li class="step">
+          <span class="step-key">Frontier reasoning</span>
+          <span class="step-text">Anonymized context goes to a frontier model for analysis, scenario modeling, and plain-language explanation. <span class="o">Full intelligence, zero raw exposure.</span></span>
+        </li>
+        <li class="step">
+          <span class="step-key">Cross-domain</span>
+          <span class="step-text">Your medical history connected to your insurance. Your financial picture alongside your estate plan. <span class="o">Life doesn't silo itself. Neither does Oneself.</span></span>
+        </li>
+        <li class="step">
+          <span class="step-key">Handoff layer</span>
+          <span class="step-text">When you need your CPA, doctor, or attorney involved, one-click exports give them exactly what they need. <span class="o">Nothing extra leaves.</span></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PANEL 5 — PRIVACY -->
+  <section class="panel" id="privacy">
+    <div class="panel-inner">
+      <div class="mono-label">Privacy architecture</div>
+      <h2 class="panel-headline"><span class="o">Data sovereignty</span> is not a setting. It is the architecture.</h2>
+      <div class="privacy-rows">
+        <div class="privacy-row">
+          <div class="dot dot-local"></div>
+          <div class="privacy-desc">All raw documents -- every file you add</div>
+          <div class="privacy-status">stays local, always</div>
+        </div>
+        <div class="privacy-row">
+          <div class="dot dot-local"></div>
+          <div class="privacy-desc">Embeddings, extracted structure, knowledge layer</div>
+          <div class="privacy-status">stays local, always</div>
+        </div>
+        <div class="privacy-row">
+          <div class="dot dot-local"></div>
+          <div class="privacy-desc">Personal journals and therapy notes</div>
+          <div class="privacy-status">never leaves, ever</div>
+        </div>
+        <div class="privacy-row">
+          <div class="dot dot-scrubbed"></div>
+          <div class="privacy-desc">Anonymized numeric extracts for reasoning tasks</div>
+          <div class="privacy-status">scrubbed before sending</div>
+        </div>
+        <div class="privacy-row">
+          <div class="dot dot-scrubbed"></div>
+          <div class="privacy-desc">Conversation and reasoning layer</div>
+          <div class="privacy-status">sent to API, not stored</div>
+        </div>
+        <div class="privacy-row">
+          <div class="dot dot-never"></div>
+          <div class="privacy-desc">Your identity -- name, SSN, biometrics</div>
+          <div class="privacy-status">never transmitted</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 6 — PRINCIPLES -->
+  <section class="panel">
+    <div class="panel-inner">
+      <div class="mono-label">Design principles</div>
+      <h2 class="panel-headline">Built on <span class="o">five commitments.</span></h2>
+      <ul class="principles">
+        <li class="principle">
+          <span class="principle-key">Sovereign</span>
+          <span class="principle-text">Data ownership is not a setting. It is the architecture.</span>
+        </li>
+        <li class="principle">
+          <span class="principle-key">Whole life</span>
+          <span class="principle-text">The value is in connecting domains, not siloing them.</span>
+        </li>
+        <li class="principle">
+          <span class="principle-key">Advisor</span>
+          <span class="principle-text">It reasons with you. It does not merely store for you.</span>
+        </li>
+        <li class="principle">
+          <span class="principle-key">Calm</span>
+          <span class="principle-text">Hard documents deserve a quiet interface. Not a dashboard.</span>
+        </li>
+        <li class="principle">
+          <span class="principle-key">Transparent</span>
+          <span class="principle-text">Every outbound call is visible, labeled, and confirmable.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PANEL 7 — CLOSING STATEMENT -->
+  <section class="panel">
+    <div class="panel-inner">
+      <div class="mono-label">The category</div>
+      <p class="closing-quote">
+        Password managers store but don't think. SaaS tools think but don't protect. Local models protect but can't reason at the level your life deserves. <span class="o">Oneself is the first product built at the intersection of all three.</span>
+      </p>
+      <hr class="rule">
+      <p class="panel-body">The category <span class="o">doesn't exist yet.</span> That's the point.</p>
+    </div>
+  </section>
+
+  <!-- PANEL 8 — CTA -->
+  <section class="panel" id="cta">
+    <div class="panel-inner">
+      <div class="cta-tagline"><span class="o">Know yourself.</span><br>Keep yourself.</div>
+      <div class="cta-sub">oneself.app &nbsp;&mdash;&nbsp; private by architecture</div>
+      <div class="cta-row">
+        <a href="mailto:waitlist@oneself.app" class="cta-btn primary">Join the waitlist</a>
+        <a href="mailto:investors@oneself.app" class="cta-btn">Talk to us</a>
+      </div>
+      <p class="cta-note">
+        Oneself is in early development. We're building with a small group of people who believe your most sensitive data deserves better than the status quo.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-word">Oneself &nbsp;&mdash;&nbsp; 2026</span>
+    <span class="footer-word">Private by architecture</span>
+    <span class="footer-word">oneself.app</span>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.panel-inner').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
